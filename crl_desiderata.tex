@@ -1,7 +1,7 @@
 \documentclass[10pt,journal,compsoc]{IEEEtran}
 
-\newif\ifincludepilotprompts
-\includepilotpromptstrue
+\newif\ifhasappendix
+\hasappendixtrue
 
 \usepackage[T1]{fontenc}
 
@@ -129,7 +129,7 @@
     Progress on individual desiderata is valuable, but the longer-term aim should be to integrate all ten within a single agent.
     To our knowledge, no published evaluation has yet provided evidence for such an integration.
     Likewise, the representative benchmarks we review probe different parts of this target, but separate evaluations do not establish that the corresponding properties coexist within one agent throughout a continuing lifetime.
-    As a secondary contribution, we therefore present a compact persistent-world scenario as a playable companion to the desiderata and outline a proposed benchmark that examines a broad range of associated behavioral capabilities together within one such lifetime.
+    As a secondary contribution, we therefore present a compact playable companion as the basis for a benchmark designed to probe several behavioral capabilities together in one continuing lifetime, and illustrate the proposed evaluation with selected readouts from runs with GPT-6 Luna and Qwen3.8 27B.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -165,8 +165,9 @@ Accordingly, Wo{\l}czyk et al.\ argue that CRL should evaluate not only whether 
 A credible lifelong agent must therefore retain useful knowledge, remain able to learn, transfer and revise what it knows, and do so within declared resource limits.
 
 How strongly an evaluation supports claims of stability, plasticity, transfer, and bounded resource use depends on the conditions under which the agent learns and is tested.
-In our target setting, the agent remains deployed throughout one continuing lifetime, receives no predefined segmentation of experience or repeated returns to controlled initial conditions, and cannot be configured using information from its complete lifetime.
-To make controlled study tractable, common experimental formulations set aside parts of this challenge by representing non-stationarity as finite, piecewise-stationary sequences of externally delimited tasks, often keeping state and action spaces fixed and supplying task identities or boundaries \cite{khetarpal2022,wolczyk2021,powers2022}.
+In our target setting, the agent receives no externally supplied task identities or boundaries and remains deployed throughout one continuing lifetime without resets to controlled initial conditions.
+Its configuration is chosen without access to the experience it will encounter during evaluation.
+To make controlled study of this setting tractable, common experimental formulations set aside parts of the challenge by representing non-stationarity as finite, piecewise-stationary sequences of externally delimited tasks, often keeping state and action spaces fixed and supplying task identities or boundaries \cite{khetarpal2022,wolczyk2021,powers2022}.
 Further conveniences include episodic resets \cite{sharma2022} and hyperparameter tuning over complete lifetimes, which can leak information unavailable to an agent that truly has only one life \cite{mesbahi2025,chen2022,bible1611}.
 Without these conveniences, actions can have persistent and irreversible consequences, observations are only a partial record of a vast world, rewards may be sparse or delayed, and neither relevant knowledge nor future objectives can be enumerated in advance \cite{schaul2018,khetarpal2022}.
 This difficulty is compounded by the partly endogenous data stream: the current policy determines which states, outcomes, and learning signals are encountered, so failures of exploration or representation can restrict the evidence available for later adaptation \cite{khetarpal2022,abel2023}.
@@ -325,10 +326,10 @@ None of these properties implies the other two, so \Dref{1} requires all three.
 Individual capabilities may be studied outside this protocol, but evidence that they are integrated in a CRL system must be obtained under all three conditions.
 
 \noindent\textbf{(1) Task-free.}
-Under \Dref{1}, the complete learning system receives neither externally supplied task identities nor boundary signals, even when the environment contains changing objectives or recurring regimes \cite{aljundi2019,caccia2023}.
+Under \Dref{1}, the complete learning system receives neither externally supplied task identities nor task-boundary signals, even when the environment contains changing objectives or recurring regimes \cite{aljundi2019,caccia2023}.
 These signals provide distinct forms of privileged information: a task identity can guide the acting system's choice of behavior, while a task boundary can signal when the learning process should consolidate knowledge or reorganize experience.
 However, task-free does not mean objective-free; an instruction from a person or another agent may be part of ordinary interaction when it communicates a desired outcome without exposing an externally defined task identity or boundary.
-Withholding them does not prevent the agent from inferring latent contexts or imposing its own segmentation, but any such structure must emerge from its interaction history.
+Withholding these signals does not prevent the agent from inferring latent contexts or imposing its own segmentation, provided that any task identities or boundaries it assigns to the stream are inferred from its interaction history.
 Within this protocol, an objective that becomes relevant may call for knowledge and skills acquired before its task reward made them useful; acquiring and transferring such reusable structure is the concern of \Dref{7}.
 Pursuing that objective may then require the agent to organize reusable skills and subplans into a hierarchy and coordinate them with other ongoing plans, which is the concern of \Dref{10}.
 Neither behavioral capability follows merely from the absence of supplied task identities and boundaries under \Dref{1}.
@@ -350,8 +351,8 @@ The substantive distinction therefore lies in what resets and boundaries make av
 Episode counts and implementation labels alone are insufficient.
 Naik et al.\ connect continuing tasks to lifelong learning because an agent cannot normally return to a predefined initial state \cite{naik2019}.
 Their example of very long episodes shows that the episode label alone does not determine whether a boundary matters to the agent.
-Accordingly, \Dref{1} treats a boundary as substantive only when the acting or learning system depends on its signal, or when the associated reset restores state, enables repeated sampling, or erases earlier consequences.
-Whether a finite uninterrupted run is recorded as one episode or several segments is irrelevant to \Dref{1} if those divisions neither inform the system nor reset the interaction.
+Accordingly, \Dref{1} treats a boundary as substantive only when an external signal identifies a task or announces a task transition, or when an associated reset restores a predefined state, enables repeated sampling, or erases earlier consequences.
+Whether a finite uninterrupted run is recorded as one episode or several segments is irrelevant to the task-free and non-episodic conditions of \Dref{1} if those divisions serve only bookkeeping or internal processing and the world state and consequences of earlier actions carry forward.
 
 \noindent\textbf{(3) Online.}
 Under the conventional separation between training and inference, a model is optimized on a fixed or repeatedly sampled data distribution and subsequently deployed with its learned behavior frozen.
@@ -359,7 +360,7 @@ Under the conventional separation between training and inference, a model is opt
 Online updating may change model parameters, memory, or other internal state, but the relevant criterion is whether new evidence can continue to influence future behavior when needed.
 
 The combination of task-free operation, non-episodic interaction, and online learning makes \Dref{1} fundamental to our account of CRL by defining the protocol under which the remaining desiderata must be integrated.
-Success under this protocol cannot rely on human-supplied segmentation, offline training followed by fixed deployment, or resets that erase earlier consequences.
+Success under this protocol cannot rely on externally supplied task structure, offline training followed by fixed deployment, or resets that erase earlier consequences.
 Existing work approaches this protocol both by combining its three conditions in focused experiments and by treating individual conditions separately.
 Anand and Precup provide a notable example of the former in Jelly Bean World (JBW) \cite{platanios2020}, which also provides the environmental basis for our playable companion in Section~\ref{sec:benchmark-proposal}.
 In their control experiment, PT-DQN learns online during one uninterrupted run while the reward mapping changes on a fixed but unrevealed schedule \cite{anand2023}.
@@ -1733,9 +1734,10 @@ Elapsed time and cumulative computation provide complementary axes because actio
 Storage and computation trajectories can further contextualize behavioral results \cite{harun2023} without turning the scenario itself into an assessment of \Dref{3}.
 
 The first endogenous resource deficit deserves a separate analysis because it links early reward-neutral exposure to later use.
+Recovery time is the interval from the first deficit until the affected resource returns to zero or above.
+If the run ends during the deficit, the observed duration provides only a lower bound on recovery time and is therefore right-censored.
+Sustaining both resources throughout a run provides evidence of resource maintenance, and attributing that behavior to learned anticipation requires evidence that earlier experience shaped the agent's actions.
 Stratifying recovery by prior exposure, elapsed interval, and whether the relevant color is familiar or novel can distinguish direct recall from transfer to a new variant.
-Runs that end before either resource becomes negative are right-censored for the first-recovery analysis and may be reported separately as resource maintenance.
-Because the agent has not yet observed the resource penalty, such behavior alone does not establish learned anticipation.
 More appropriate or faster recovery after prior reward-neutral exposure would provide evidence that earlier resource-effect experience influenced later behavior.
 Without an otherwise matched comparison lacking that exposure, the proposed stratification provides only partial evidence for \Dref{7} and does not cleanly separate the benefit of earlier acquisition from learning after resource penalties appear.
 
@@ -1817,19 +1819,19 @@ The language-model harness asked for one action at a time, supplying a numerical
 The shared instructions explained the available actions and named the resources \emph{hydration} and \emph{satiety}, giving a pretrained model clues to their significance before it took its first action.
 Which bean colors affected those resources and how the game calculated reward still had to be inferred during play.
 
-To accommodate a continuing interaction within a finite context window, we used fixed-interval summarization \cite{li2026}, replacing the conversation history with a model-written summary every 25 game steps.
-In preliminary trials with several prompts, we found it helpful to frame each block as one teammate's episode of play and to give the team a common objective of maximizing cumulative reward over the entire lifetime.
-Within a run, the same model played all 80 blocks with fixed parameters and no external tools.
-After observing the outcome of its last action in a block, the model summarized its findings, hypotheses, and unfinished plans.
-The next block began in a fresh context with that summary, the original instructions, the latest observation, and the preceding action.
-The handover determined when the agent had to consolidate its experience, but it signaled no change of task under \Dref{1}, and position, inventory, and pending consequences carried over without a game reset.
+To accommodate a continuing interaction within a finite context window, we used fixed-interval summarization \cite{li2026}, with a handover after every 25 game steps.
+The same model played all 80 blocks in a run with fixed parameters and without tools, following a prompt that framed each block as a teammate's contribution to the shared objective of maximizing cumulative reward over the full lifetime.
+After observing the outcome of the last action in each block, the model summarized its current understanding of the game and any plans still in progress.
+The harness started the next block in a fresh context under the same instructions, carrying forward the summary and the last action with its resulting observation as play continued from the same game state.
 
 The fixed schedule placed handovers at the same game steps for both models, while the amount of text accumulated between handovers depended on the observations and replies.
 We allowed up to 8192 generated tokens per action or summary attempt for GPT and 32,768 for Qwen, including reasoning and the final reply.
-Qwen retained its reasoning text within each block, and its summary requests had a median input length of about 100k tokens on the first attempt at each handover.
+Within each block, the harness kept both models' final replies in context along with the reasoning text returned by Qwen.
+By the first summary request at each handover, Qwen's input had grown to a median of about 100k tokens.
 To accommodate the few exchanges whose combined input and output exceeded Qwen's native 262,144-token window, we set the vLLM context limit to one million tokens and applied static YaRN \cite{peng2024} with a scaling factor of four to every action and summary request.
-\ifincludepilotprompts
-    Appendix~\ref{app:pilot-prompts} reproduces the prompts and gives the request protocol and inference settings.
+The GPT run on seed 43 was interrupted after step 1894 and resumed with one retry of the pending action request using the same messages and observation.
+\ifhasappendix
+    Appendix~\ref{app:pilot-prompts} gives the full prompts, request templates, and additional inference settings.
 \fi
 
 \Cref{fig:companion-traces} shows how hydration, satiety, and cumulative reward evolved over the six runs.
@@ -1873,7 +1875,7 @@ Both traces illustrate the coordination of overlapping plans under \Dref{10}, wh
 
 Taken together, the actions and summaries distinguish two difficulties that the reward curves alone leave unresolved.
 An agent could lose a finding that had previously guided behavior, as with the warning about the bitter bean, or carry forward an incorrect explanation that continued to guide its decisions, as with the suspected hazardous cells.
-Both patterns remained visible in the final handovers, with GPT on seed 43 still treating the bitter color as untested and Qwen on seed 44 attributing the delayed hydration loss to invisible traps\ifincludepilotprompts\ (Appendix~\ref{app:companion-final-handovers})\fi.
+Both patterns remained visible in the final handovers, with GPT on seed 43 still treating the bitter color as untested and Qwen on seed 44 attributing the delayed hydration loss to invisible traps\ifhasappendix\ (Appendix~\ref{app:companion-final-handovers})\fi.
 Any handover that replaces earlier messages with a summary leaves room for such omissions or errors, but our schedule often required compaction well before the available context window filled.
 Longer blocks could change which information survives, as could retaining recent messages in full or letting the agent decide when and what to summarize \cite{devoto2026}.
 How often the observed failures would recur under these policies and how well either model could perform remain open questions.
@@ -1906,7 +1908,7 @@ In particular, we are grateful to Karl Tuyls, Gregory Makoff, Gerald Tesauro, Mu
 \bibliographystyle{IEEEtran}
 \bibliography{crl_desiderata}
 
-\ifincludepilotprompts
+\ifhasappendix
     \clearpage
     \appendices
     \input{appendix}
