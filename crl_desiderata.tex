@@ -1745,61 +1745,6 @@ Independent seeded lifetimes expose variation induced by different worlds.
 Interval estimates and distributional summaries would convey this variability more clearly than point estimates alone \cite{agarwal2021,patterson2024}.
 A profile of these readouts can support comparisons among agents while retaining the trade-offs that a single aggregate leaderboard score would hide.
 
-\subsection{What This Benchmark Can and Cannot Show}
-
-We intend the proposed benchmark to create diagnostic pressure, not to certify that an agent is a lifelong learner.
-Evidence from the proposed benchmark is asymmetric: failure may expose an integration problem in the evaluated agent, whereas success supports only the narrower claims associated with its individual readouts.
-Any evaluation observes only a finite part of the lifetime we intend to model and therefore cannot prove that learning will continue indefinitely.
-Learning, adaptation, and learning to adapt are conceptually distinct, but a finite behavioral evaluation cannot cleanly separate them; the classification also depends on what changing state is included in the agent description \cite{abel2023}.
-Nor should lifelong competence require parameters to change forever: an agent may learn a sufficiently general adaptation procedure in finite time and subsequently apply it with fixed learned parameters.
-This is compatible with the behavioral target if incoming evidence can still change persistent internal state and future behavior when relevant.
-More generally, a benchmark no longer provides pressure for continual learning once an agent can handle every permitted variation without incorporating further experience \cite{elelimy2025}.
-Our proposed benchmark shares this limitation because its bean effects remain fixed and its color variants are drawn from a finite set.
-Once an agent has learned these relations and how to use them, further interaction may primarily test the retention and coordinated application of established abilities.
-Nevertheless, finite evaluations remain useful for studying how those abilities are acquired and maintained, but their duration alone does not establish continued learning.
-
-The proposed readouts can characterize how efficiently an agent acquires useful abilities during the evaluated lifetime.
-This matters in a continuing interaction because experience is not freely repeatable: actions alter subsequent states, opportunities may disappear, and the world or the agent's resources may drift.
-Episodic learners are also limited by time and compute, but resets make repeated sampling of essentially the same situation available in principle.
-A useful CRL agent must therefore be ``sufficiently'' sample efficient, even though no task-independent threshold for sufficiently exists \cite{naik2019,abel2023}.
-Chollet frames intelligence as skill-acquisition efficiency relative to priors, experience, and generalization difficulty \cite{chollet2019}.
-We do not seek to define intelligence, and efficient skill acquisition is only one part of our CRL target; the relevant lesson here is that final skill alone cannot establish continual learning.
-This does not mean that every encounter must be learned in isolation: a world model that captures reusable regularities can support generalization to unseen situations and thereby reduce the need for repeated experience \cite{ha2018,hafner2025}.
-
-Our protocol can require one held-out evaluation lifetime, but it cannot erase an agent's development history.
-One could train episodically on many benchmark instances, tune against the public generator, and deploy the resulting agent only once.
-Such training may encode a benchmark-specific solution, but it may also build exactly this kind of reusable world model.
-Held-out seeds reduce direct memorization, but they cannot cleanly separate benchmark-specific pretraining from legitimate generalization.
-Indeed, inferring that a new green bean has the same flavor as a previously encountered red bean is exactly the kind of transfer and world knowledge targeted by \Dref{7} and \Dref{8}.
-At the behavioral interface, the boundary remains fuzzy.
-Results should therefore disclose all pretraining data and simulator interactions, tuning and model-selection budgets, and whether parameters or persistent state change during the evaluated lifetime; sample efficiency within that lifetime should be reported separately from development cost.
-
-The integrated setting has a related ambiguity because its behavioral situations can exercise several desiderata at once.
-For example, salty-bean opportunities require earlier effect information to remain available under \Dref{6}, to be composed into action-conditional predictions under \Dref{8}, and to be evaluated as a trade-off under \Dref{9}.
-The corresponding behavioral readouts do not isolate these contributions, and the core scenario neither changes the underlying effect relations nor queries predictions directly, so it does not establish counterfactual reasoning, causal correctness, or continual world-model revision.
-We deliberately combine diagnostics so that a single fixed agent and configuration must face them all; using a separately tuned architecture for each diagnostic would miss the point.
-Integration can also expose cross-capability interference that isolated diagnostics can miss.
-An agent may retain competence within one problem family yet lose it while adapting representations, memory, or control for another behavioral capability.
-\Dref{2} is therefore cross-cutting: capability-specific performance should be tracked throughout the same lifetime so that passing each diagnostic in isolation is not mistaken for preserving the combined competence portfolio.
-Yet behavior alone cannot reveal whether that system is monolithic or a router over specialists.
-Nor is modularity automatically a failure: autonomous routing, reuse, and composition may themselves help satisfy the desiderata.
-The operational requirement is one executable system, with no external task label or manual model switch, a fixed selection procedure, and one shared resource budget across the lifetime.
-We therefore require implementation disclosures and ablations to determine whether the components were trained independently and whether their coordination is learned; the benchmark score alone cannot establish either point.
-
-The controlled abstraction that makes the benchmark diagnostically useful also limits what success can establish.
-Moravec's paradox observes that artificial systems may perform well on tasks humans regard as intellectually demanding while struggling with perceptual and sensorimotor abilities that humans perform with little conscious effort \cite{moravec1988}.
-Our compact two-dimensional world uses simplified visual observations and discrete actions, leaving much of this difficulty outside the benchmark.
-Success would therefore provide evidence about the targeted continual-learning capabilities without establishing general embodied competence.
-
-The benchmark's simplicity creates a second interpretive limitation: a sufficiently large pretrained system may solve it largely through scale without demonstrating continual learning during the evaluated lifetime.
-Generalist transformer policies already act across diverse control domains, embodied language models transfer broad prior knowledge into planning, and language-model-based agents explore open-ended simulated worlds while accumulating executable skills \cite{reed2022,driess2023,wang2024b}.
-The runs in \Cref{sec:companion-pilot} show how two model configurations behave under a fixed handover schedule that limits access to earlier experience.
-We still consider it plausible that a sufficiently capable language-model-based agent could solve the proposed benchmark, with or without an explicit reasoning scaffold.
-Success alone, however, would provide limited evidence for CRL, since prior training could supply much of the solution or extensive inference-time computation could compensate for limited learning during interaction.
-Because the environment and its interaction rules are deliberately compact, a comparatively compact system that acquires the necessary behavior during its evaluated lifetime would provide stronger evidence.
-Parameter count, pretraining data and compute, persistent storage, inference cost, and comparisons with simpler baselines should therefore accompany behavioral results.
-This benchmark serves primarily as a concrete companion to our desiderata and, at best, as a proposal to the community for testing several of them together; it is not a definitive test of CRL.
-
 \subsection{Illustrative Evaluation with Language Models}
 \label{sec:companion-pilot}
 
@@ -1880,6 +1825,61 @@ Any handover that replaces earlier messages with a summary leaves room for such 
 Longer blocks could change which information survives, as could retaining recent messages in full or letting the agent decide when and what to summarize \cite{devoto2026}.
 How often the observed failures would recur under these policies and how well either model could perform remain open questions.
 With any of these changes, though, the agent would still need to connect delayed effects to earlier actions and preserve findings whose relevance may become apparent much later.
+
+\subsection{What This Benchmark Can and Cannot Show}
+
+We intend the proposed benchmark to create diagnostic pressure, not to certify that an agent is a lifelong learner.
+Evidence from the proposed benchmark is asymmetric: failure may expose an integration problem in the evaluated agent, whereas success supports only the narrower claims associated with its individual readouts.
+Any evaluation observes only a finite part of the lifetime we intend to model and therefore cannot prove that learning will continue indefinitely.
+Learning, adaptation, and learning to adapt are conceptually distinct, but a finite behavioral evaluation cannot cleanly separate them; the classification also depends on what changing state is included in the agent description \cite{abel2023}.
+Nor should lifelong competence require parameters to change forever: an agent may learn a sufficiently general adaptation procedure in finite time and subsequently apply it with fixed learned parameters.
+This is compatible with the behavioral target if incoming evidence can still change persistent internal state and future behavior when relevant.
+More generally, a benchmark no longer provides pressure for continual learning once an agent can handle every permitted variation without incorporating further experience \cite{elelimy2025}.
+Our proposed benchmark shares this limitation because its bean effects remain fixed and its color variants are drawn from a finite set.
+Once an agent has learned these relations and how to use them, further interaction may primarily test the retention and coordinated application of established abilities.
+Nevertheless, finite evaluations remain useful for studying how those abilities are acquired and maintained, but their duration alone does not establish continued learning.
+
+The proposed readouts can characterize how efficiently an agent acquires useful abilities during the evaluated lifetime.
+This matters in a continuing interaction because experience is not freely repeatable: actions alter subsequent states, opportunities may disappear, and the world or the agent's resources may drift.
+Episodic learners are also limited by time and compute, but resets make repeated sampling of essentially the same situation available in principle.
+A useful CRL agent must therefore be ``sufficiently'' sample efficient, even though no task-independent threshold for sufficiently exists \cite{naik2019,abel2023}.
+Chollet frames intelligence as skill-acquisition efficiency relative to priors, experience, and generalization difficulty \cite{chollet2019}.
+We do not seek to define intelligence, and efficient skill acquisition is only one part of our CRL target; the relevant lesson here is that final skill alone cannot establish continual learning.
+This does not mean that every encounter must be learned in isolation: a world model that captures reusable regularities can support generalization to unseen situations and thereby reduce the need for repeated experience \cite{ha2018,hafner2025}.
+
+Our protocol can require one held-out evaluation lifetime, but it cannot erase an agent's development history.
+One could train episodically on many benchmark instances, tune against the public generator, and deploy the resulting agent only once.
+Such training may encode a benchmark-specific solution, but it may also build exactly this kind of reusable world model.
+Held-out seeds reduce direct memorization, but they cannot cleanly separate benchmark-specific pretraining from legitimate generalization.
+Indeed, inferring that a new green bean has the same flavor as a previously encountered red bean is exactly the kind of transfer and world knowledge targeted by \Dref{7} and \Dref{8}.
+At the behavioral interface, the boundary remains fuzzy.
+Results should therefore disclose all pretraining data and simulator interactions, tuning and model-selection budgets, and whether parameters or persistent state change during the evaluated lifetime; sample efficiency within that lifetime should be reported separately from development cost.
+
+The integrated setting has a related ambiguity because its behavioral situations can exercise several desiderata at once.
+For example, salty-bean opportunities require earlier effect information to remain available under \Dref{6}, to be composed into action-conditional predictions under \Dref{8}, and to be evaluated as a trade-off under \Dref{9}.
+The corresponding behavioral readouts do not isolate these contributions, and the core scenario neither changes the underlying effect relations nor queries predictions directly, so it does not establish counterfactual reasoning, causal correctness, or continual world-model revision.
+We deliberately combine diagnostics so that a single fixed agent and configuration must face them all; using a separately tuned architecture for each diagnostic would miss the point.
+Integration can also expose cross-capability interference that isolated diagnostics can miss.
+An agent may retain competence within one problem family yet lose it while adapting representations, memory, or control for another behavioral capability.
+\Dref{2} is therefore cross-cutting: capability-specific performance should be tracked throughout the same lifetime so that passing each diagnostic in isolation is not mistaken for preserving the combined competence portfolio.
+Yet behavior alone cannot reveal whether that system is monolithic or a router over specialists.
+Nor is modularity automatically a failure: autonomous routing, reuse, and composition may themselves help satisfy the desiderata.
+The operational requirement is one executable system, with no external task label or manual model switch, a fixed selection procedure, and one shared resource budget across the lifetime.
+We therefore require implementation disclosures and ablations to determine whether the components were trained independently and whether their coordination is learned; the benchmark score alone cannot establish either point.
+
+The controlled abstraction that makes the benchmark diagnostically useful also limits what success can establish.
+Moravec's paradox observes that artificial systems may perform well on tasks humans regard as intellectually demanding while struggling with perceptual and sensorimotor abilities that humans perform with little conscious effort \cite{moravec1988}.
+Our compact two-dimensional world uses simplified visual observations and discrete actions, leaving much of this difficulty outside the benchmark.
+Success would therefore provide evidence about the targeted continual-learning capabilities without establishing general embodied competence.
+
+The benchmark's simplicity creates a second interpretive limitation: a sufficiently large pretrained system may solve it largely through scale without demonstrating continual learning during the evaluated lifetime.
+Generalist transformer policies already act across diverse control domains, embodied language models transfer broad prior knowledge into planning, and language-model-based agents explore open-ended simulated worlds while accumulating executable skills \cite{reed2022,driess2023,wang2024b}.
+The runs in \Cref{sec:companion-pilot} show how two model configurations behave under a fixed handover schedule that limits access to earlier experience.
+We still consider it plausible that a sufficiently capable language-model-based agent could solve the proposed benchmark, with or without an explicit reasoning scaffold.
+Success alone, however, would provide limited evidence for CRL, since prior training could supply much of the solution or extensive inference-time computation could compensate for limited learning during interaction.
+Because the environment and its interaction rules are deliberately compact, a comparatively compact system that acquires the necessary behavior during its evaluated lifetime would provide stronger evidence.
+Parameter count, pretraining data and compute, persistent storage, inference cost, and comparisons with simpler baselines should therefore accompany behavioral results.
+This benchmark serves primarily as a concrete companion to our desiderata and, at best, as a proposal to the community for testing several of them together; it is not a definitive test of CRL.
 
 \section{Conclusion}
 
