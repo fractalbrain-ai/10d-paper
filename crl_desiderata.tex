@@ -362,7 +362,7 @@ Online updating may change model parameters, memory, or other internal state, bu
 The combination of task-free operation, non-episodic interaction, and online learning makes \Dref{1} fundamental to our account of CRL by defining the protocol under which the remaining desiderata must be integrated.
 Success under this protocol cannot rely on externally supplied task structure, offline training followed by fixed deployment, or resets that erase earlier consequences.
 Existing work approaches this protocol both by combining its three conditions in focused experiments and by treating individual conditions separately.
-Anand and Precup provide a notable example of the former in Jelly Bean World (JBW) \cite{platanios2020}, which also provides the environmental basis for our playable companion in Section~\ref{sec:benchmark-proposal}.
+Anand and Precup provide a notable example of the former in Jelly Bean World (JBW) \cite{platanios2020}, which also provides the environmental basis for our playable companion in \Cref{sec:benchmark-proposal}.
 In their control experiment, PT-DQN learns online during one uninterrupted run while the reward mapping changes on a fixed but unrevealed schedule \cite{anand2023}.
 The method receives neither task identities nor boundary signals, and the world is not reset between changes.
 PT-DQN therefore instantiates all three parts of the \Dref{1} protocol in a focused stability--plasticity experiment and is discussed further under \Dref{2}.
@@ -397,7 +397,7 @@ These tests instantiate \Dref{1} under our distinction between supplied objectiv
 We discuss its model learning, skill discovery, and hierarchical planning in more detail under \Dref{10}.
 
 Taken together, these works provide evidence for the complete \Dref{1} protocol in focused control settings and for its individual components under broader assumptions.
-In Section~\ref{sec:benchmark-coverage}, we examine how closely existing benchmarks instantiate this three-part protocol.
+In \Cref{sec:benchmark-coverage}, we examine how closely existing benchmarks instantiate this three-part protocol.
 
 \subsection{Sustainable Stability and Plasticity}
 \label{sec:d2}
@@ -1318,13 +1318,13 @@ Predefined task sequences enable controlled comparisons of adaptation, forgettin
 Focused diagnostics help isolate particular capabilities, while benchmarks developed for other purposes, such as general intelligence and social generalization, provide additional tests of adaptation, transfer, and planning under different protocol assumptions.
 Their contribution to our CRL target depends on both the range of capabilities assessed and the extent to which those capabilities are evaluated together.
 
-As in our discussion of the desiderata in \cref{sec:10d}, we focus on representative benchmarks, testbeds, and diagnostic studies relevant to our CRL target and do not aim for comprehensive coverage.
+As in our discussion of the desiderata in \Cref{sec:10d}, we focus on representative benchmarks, testbeds, and diagnostic studies relevant to our CRL target and do not aim for comprehensive coverage.
 We assess each benchmark through its reported protocols and readouts, without extending the ratings to other possible uses of its underlying environment.
-Table~\ref{tab:benchmark-coverage} summarizes which \Dref{1} conditions are met and which behavioral desiderata are probed, including the intended coverage of our companion.
+\Cref{tab:benchmark-coverage} summarizes which \Dref{1} conditions are met and which behavioral desiderata are probed, including the intended coverage of our companion.
 Each row represents a single benchmark, with some rows covering multiple reported setups that differ in whether they meet the task-free, non-episodic, and online conditions of \Dref{1}.
 For these entries, a full rating means that at least one included setup meets the condition; the three ratings may refer to different setups, as explained in the table notes and discussion below.
 Notably, the ratings for our proposed companion refer to a single core configuration that combines all three \Dref{1} conditions with the indicated behavioral diagnostics.
-(Details of the companion's proposed readouts are given in Table~\ref{tab:companion-diagnostics}.)
+(Details of the companion's proposed readouts are given in \Cref{tab:companion-diagnostics}.)
 The system-level \Dref{3}--\Dref{5} lie outside this comparison because their assessment requires additional evidence about implementation, sensing operations, or resource use.
 
 \subsection{Predefined Task Sequences}
@@ -1383,7 +1383,7 @@ It can additionally support multi-task, multi-agent, multimodal, and curriculum 
 Elelimy et al.\ identify JBW as an alternative to episodic benchmarks \cite{elelimy2025}, and Anand and Precup use it to evaluate PT-DQN under recurring changes in bean rewards \cite{anand2023}.
 In the PT-DQN experiment, these changes follow a fixed but unannounced schedule while the agent learns online without resets or supplied task identities, instantiating \Dref{1}.
 Its reward-rate measurements probe adaptation to recurring changes under \Dref{2}, but do not separately isolate retention of earlier abilities.
-JBW also provides the environmental basis for the playable companion in Section~\ref{sec:benchmark-proposal}, where we adapt its continuing procedural world to combine selected behavioral pressures in one scenario.
+JBW also provides the environmental basis for the playable companion in \Cref{sec:benchmark-proposal}, where we adapt its continuing procedural world to combine selected behavioral pressures in one scenario.
 
 Forager and AgarCL both study continual learning in continuing environments under partial observability but make different experimental trade-offs.
 Forager provides a lightweight and configurable grid world with constant simulator memory, adjustable fields of view, hidden reward changes, and an unending variant in which the agent's behavior helps generate new foraging tasks \cite{tang2026}.
@@ -1433,7 +1433,7 @@ The ARC-AGI series is explicitly presented as measuring progress toward AGI thro
 ARC-AGI-1 and ARC-AGI-2 use static grid transformations, asking systems to infer novel rules from a few examples and apply them to new inputs, whereas ARC-AGI-3 moves this evaluation into an interactive setting \cite{arcprize2026}.
 ARC-AGI-3 consists of novel, turn-based games in which agents discover the rules and goals through interaction, with later levels designed to require reuse and composition of what they have learned.
 Public demonstration games and private evaluation games share the same interaction format and scoring protocol, with performance measured by action efficiency relative to human players \cite{arcprize2026}.
-The behavioral ratings in Table~\ref{tab:benchmark-coverage} are based on publicly documented evidence and may be incomplete because the mechanics of individual private games are not publicly available.
+The behavioral ratings in \Cref{tab:benchmark-coverage} are based on publicly documented evidence and may be incomplete because the mechanics of individual private games are not publicly available.
 Reported stateful agents accumulate interaction history or update learned state during play, instantiating online adaptation under \Dref{1}.
 The partial task-free rating distinguishes unsegmented interaction within a level from the benchmark's externally marked progression between levels.
 The interactive setting provides evidence relevant to \Dref{5}, \Dref{8}, and \Dref{10}, while the benchmark's separate levels, terminal success conditions, and reset action do not constitute one uninterrupted lifetime with persistent cross-level consequences.
@@ -1467,7 +1467,7 @@ Performance in such a testbed can therefore provide suggestive evidence that sev
 A low score is equally difficult to diagnose without controlled variations and capability-specific readouts.
 Within this benchmark selection, \Dref{9} receives only partial diagnostic coverage through tests of competing objectives and indirect comparisons in social dilemmas.
 None of the reviewed evaluations establishes all the behavioral cores of \Dref{2} and \Dref{6}--\Dref{10} together in a single agent operating under the task-free, non-episodic online protocol of \Dref{1}.
-The playable companion introduced in Section~\ref{sec:benchmark-proposal} builds on JBW's design to combine selected behavioral pressures under \Dref{1} (other testbeds could likewise be adapted to study such combinations).
+The playable companion introduced in \Cref{sec:benchmark-proposal} builds on JBW's design to combine selected behavioral pressures under \Dref{1} (other testbeds could likewise be adapted to study such combinations).
 Its purpose is not to certify CRL or close the entire evaluation gap, but to contribute a compact combination of rules and capability-specific readouts.
 
 \section{A Playable Companion to the Desiderata}
@@ -1479,7 +1479,7 @@ Its scenario, suggested default configuration, evaluation protocol, and diagnost
 This dual role illustrates how several behavioral desiderata can matter simultaneously within one task-free, non-episodic online lifetime.
 Its deliberately compact rules make their interactions easier to inspect and provide a shared example through which the behavioral desiderata can be examined together.
 
-Section~\ref{sec:companion-pilot} illustrates several of the proposed behavioral readouts by comparing two language models' actions with the findings and plans they recorded earlier in the same lifetime.
+\Cref{sec:companion-pilot} illustrates several of the proposed behavioral readouts by comparing two language models' actions with the findings and plans they recorded earlier in the same lifetime.
 A general evaluation package, protocol calibration, and systematic comparisons under declared resource budgets remain future work.
 The diagnostic scope reflects the aim of retaining compact, interpretable rules.
 The core does not directly test counterfactual reasoning or continual world-model revision, and extending this coverage while preserving simplicity remains an open design problem.
@@ -1510,7 +1510,7 @@ Richer testbeds such as AgarCL deliberately combine many sources of difficulty, 
 Human players may consequently find the result exceptionally boring, but entertainment was never a design objective.
 The aim is to examine how the targeted capabilities work together before adding complexity that could make their contributions and failures harder to interpret.
 Collectively, the core mechanics were chosen to make the targeted desiderata behaviorally relevant and to create interactions among their associated capabilities.
-Consequently, the fence diagnostic described in Section~\ref{sec:fence-diagnostic} remains optional because it only makes existing memory and planning probes more demanding and leaves the core scenario's desideratum coverage unchanged.
+Consequently, the fence diagnostic described in \Cref{sec:fence-diagnostic} remains optional because it only makes existing memory and planning probes more demanding and leaves the core scenario's desideratum coverage unchanged.
 The proposed benchmark does not fix readouts for the system-level \Dref{3}--\Dref{5}, whose assessment requires implementation-specific evidence about resource use, functional organization, and sensing operations.
 Users can supplement the shared behavioral diagnostics with suitable measurements for their system.
 
@@ -1518,7 +1518,7 @@ Forager already combines partial observability, biome structure, hidden reward c
 AgarCL and JBW provide further precedents for persistent interaction and interacting game mechanics \cite{platanios2020,mohamed2026}.
 Here, the salty bean's delayed hydration cost and the one-slot inventory create preparation and recovery problems while the moving blue-light objective competes with resource maintenance.
 Recurring color variants across biomes create opportunities to test retention and transfer.
-The intended contribution is this combination of mechanics and capability-specific readouts within one continuing lifetime (Table~\ref{tab:companion-diagnostics}).
+The intended contribution is this combination of mechanics and capability-specific readouts within one continuing lifetime (\Cref{tab:companion-diagnostics}).
 
 \subsection{World and Observation}
 
@@ -1547,7 +1547,7 @@ The fixed action set contains no inspection or other dedicated sensing action.
 
 \subsection{Beans and Resources}
 
-Four bean flavors affect the agent's resources or reward as summarized in Table~\ref{tab:bean-catalogue}.
+Four bean flavors affect the agent's resources or reward as summarized in \Cref{tab:bean-catalogue}.
 Their visual colors vary across biomes, but their effects remain fixed throughout the lifetime.
 
 \begin{table*}[!t]
@@ -1575,7 +1575,7 @@ Their visual colors vary across biomes, but their effects remain fixed throughou
     \end{tabularx}
 \end{table*}
 
-The suggested default configuration is summarized in Table~\ref{tab:companion-defaults}.
+The suggested default configuration is summarized in \Cref{tab:companion-defaults}.
 Let $s_t$ and $h_t$ denote satiety and hydration, both bounded to $[-100,100]$, initialized at 100, and reduced by a fixed amount on every tick.
 Values below zero contribute the resource penalty
 \begin{equation}
@@ -1668,7 +1668,7 @@ Its delayed loss is deterministic and the default preferences remain fixed, so t
     \caption{Mapping from six behavioral desiderata to situations that may arise during a continuing lifetime and to associated readouts.
     The core situations may all occur within the same task-free, non-episodic online interaction under \Dref{1}, and whether or when they occur depends on the agent's behavior.
     The mapping is not one-to-one: \Dref{6} and \Dref{7} overlap in the same lifetime situation, while the salty-bean situations couple retention and credit under \Dref{6}, prediction under \Dref{8}, and evaluation under \Dref{9}.
-    These proposed readouts provide the basis for the companion's coverage ratings in Table~\ref{tab:benchmark-coverage}.}
+    These proposed readouts provide the basis for the companion's coverage ratings in \Cref{tab:benchmark-coverage}.}
     \label{tab:companion-diagnostics}
     \centering
     \renewcommand{\arraystretch}{1.2}
@@ -1697,7 +1697,7 @@ The protocol consists of one continuing lifetime without a terminal signal, rese
 Resource levels, inventory contents, pending hydration losses, consumed beans, and other modifications to the world persist throughout it.
 Crossing a biome boundary changes only the visible color variants encountered at new locations; it does not change the objective, action, or observation spaces or the learning procedure.
 Biome crossings are therefore changes within one environment instead of substantive task boundaries under \Dref{1}.
-This differs from the predefined task-sequence protocols reviewed in Section~\ref{sec:benchmark-coverage}, which organize piecewise-stationary tasks into externally defined sequences.
+This differs from the predefined task-sequence protocols reviewed in \Cref{sec:benchmark-coverage}, which organize piecewise-stationary tasks into externally defined sequences.
 
 An evaluation necessarily observes only a finite prefix of this continuing world.
 A useful duration would allow several biomes to be reached and both unfamiliar and recurring color variants to be encountered across substantial intervals, while leaving the actual encounters dependent on the agent's behavior.
@@ -1724,7 +1724,7 @@ Circumnavigation consequently provides additional evidence relevant to memory un
 \subsection{Behavioral Readouts}
 
 Because the mechanics interact, interpreting situations and readouts across the lifetime is more informative than assigning one score to each desideratum or collapsing the complete lifetime into one return.
-Table~\ref{tab:companion-diagnostics} therefore relates each behavioral desideratum to situations that may arise within the continuing interaction and to associated readouts, without claiming a one-to-one mapping.
+\Cref{tab:companion-diagnostics} therefore relates each behavioral desideratum to situations that may arise within the continuing interaction and to associated readouts, without claiming a one-to-one mapping.
 Complete online curves can reveal acquisition, transient loss, and recovery that endpoint summaries would hide \cite{delange2023}, while tests of acquisition at later lifetime stages expose whether plasticity is maintained \cite{dohare2024}.
 
 Useful traces include total reward and its separate blue-light, resource, and bitter-bean components; satiety and hydration; resource-deficit crossings and recovery times; bean consumption; inventory use; delayed hydration losses; and biome crossings and returns.
@@ -1793,7 +1793,7 @@ Success would therefore provide evidence about the targeted continual-learning c
 
 The benchmark's simplicity creates a second interpretive limitation: a sufficiently large pretrained system may solve it largely through scale without demonstrating continual learning during the evaluated lifetime.
 Generalist transformer policies already act across diverse control domains, embodied language models transfer broad prior knowledge into planning, and language-model-based agents explore open-ended simulated worlds while accumulating executable skills \cite{reed2022,driess2023,wang2024b}.
-The runs in Section~\ref{sec:companion-pilot} show how two model configurations behave under a fixed handover schedule that limits access to earlier experience.
+The runs in \Cref{sec:companion-pilot} show how two model configurations behave under a fixed handover schedule that limits access to earlier experience.
 We still consider it plausible that a sufficiently capable language-model-based agent could solve the proposed benchmark, with or without an explicit reasoning scaffold.
 Success alone, however, would provide limited evidence for CRL, since prior training could supply much of the solution or extensive inference-time computation could compensate for limited learning during interaction.
 Because the environment and its interaction rules are deliberately compact, a comparatively compact system that acquires the necessary behavior during its evaluated lifetime would provide stronger evidence.
@@ -1814,7 +1814,7 @@ This benchmark serves primarily as a concrete companion to our desiderata and, a
 
 A bean can reveal its effect hundreds of steps before the agent needs it, giving us an opportunity to compare what the agent records at the time with what it does when the information becomes useful.
 We examined this relation in six runs of the companion, one 2000-step lifetime on each of seeds 42, 43, and 44 for GPT-6 Luna (high reasoning effort) and Qwen3.8 27B (xhigh reasoning effort, FP8) \cite{qwen2026}.
-Both configurations started from the same observation on each seed, with satiety and hydration set to 20 and 60, respectively, so that deficits could arise sooner than with the initial reserves of 100 each in Table~\ref{tab:companion-defaults}.
+Both configurations started from the same observation on each seed, with satiety and hydration set to 20 and 60, respectively, so that deficits could arise sooner than with the initial reserves of 100 each in \Cref{tab:companion-defaults}.
 The language-model harness asked for one action at a time, supplying a numerical description of the local field of view, both resource levels, and inventory occupancy, with the reward from each action included in the next observation.
 The shared instructions explained the available actions and named the resources \emph{hydration} and \emph{satiety}, giving a pretrained model clues to their significance before it took its first action.
 Which bean colors affected those resources and how the game calculated reward still had to be inferred during play.
@@ -1845,7 +1845,7 @@ On seed 44 the ordering reversed, with Qwen spending 211 consecutive steps below
 The paths taken through each world also determined what the agents had an opportunity to learn.
 On seed 43, GPT stayed in the starting biome, while Qwen entered two further biomes and ate a bean of a previously untried color as late as step 1904.
 
-The summaries also let us follow individual discoveries across the lifetime, as suggested by the readouts in Table~\ref{tab:companion-diagnostics}.
+The summaries also let us follow individual discoveries across the lifetime, as suggested by the readouts in \Cref{tab:companion-diagnostics}.
 On seed 42, GPT ate a bean at step 73 that raised hydration from 52.8 to 62.7 while both resources were positive and the reward stayed unchanged.
 Its summaries retained the association between that color and hydration, and at step 500 it ate another bean of the same color as hydration approached zero, raising it from 0.1 to 10.0.
 The sequence illustrates how an effect observed before it matters for reward (\Dref{7}) can remain available for later use (\Dref{6}), although the contribution of that early exposure would require a comparison with an agent lacking it.

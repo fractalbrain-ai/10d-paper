@@ -13,7 +13,7 @@
 \section{Language-Model Evaluation}
 \label{app:pilot-prompts}
 
-The illustrative evaluation in Section~\ref{sec:companion-pilot} uses the language-model harness from revision \href{https://github.com/fractalbrain-ai/10d-game/commit/f9fdb087fbd5328e1678ed22974bb2c539a7e927}{\texttt{f9fdb08}} of the companion's \href{https://github.com/fractalbrain-ai/10d-game}{\texttt{10d-game}} repository.
+The illustrative evaluation in \Cref{sec:companion-pilot} uses the language-model harness from revision \href{https://github.com/fractalbrain-ai/10d-game/commit/f9fdb087fbd5328e1678ed22974bb2c539a7e927}{\texttt{f9fdb08}} of the companion's \href{https://github.com/fractalbrain-ai/10d-game}{\texttt{10d-game}} repository.
 Each run connects one fixed model configuration to one seeded game for 2000 steps.
 The harness sends the model a numerical observation, applies the action it selects, and requests a written handover after every 25 actions.
 The teammate taking over in the prompt is the same model in a fresh context, so the experiment has a single player throughout and only the conversation is restarted.
@@ -211,7 +211,7 @@ Across all 6349 action and summary attempts, including retries, the combined len
 \subsection{Final Handover Summaries}
 \label{app:companion-final-handovers}
 
-The final handovers at step 2000 retained useful rules alongside incorrect explanations (Table~\ref{tab:companion-final-handovers}).
+The final handovers at step 2000 retained useful rules alongside incorrect explanations (\Cref{tab:companion-final-handovers}).
 The runs ended before another block could use these summaries.
 
 \begin{table}[!htbp]
@@ -256,4 +256,4 @@ The runs ended before another block could use these summaries.
 \end{table}
 
 On seed 42, GPT recorded ``intermittent abrupt hydration drops of roughly 10'' and wrote that ``their trigger remains unknown.''
-For the salty color $[255,66]$, Qwen recorded ``s+10 immediate and h-10 about 10 ticks later,'' a prediction it had already used to plan a route to a hydration bean (Section~\ref{sec:companion-pilot}).
+For the salty color $[255,66]$, Qwen recorded ``s+10 immediate and h-10 about 10 ticks later,'' a prediction it had already used to plan a route to a hydration bean (\Cref{sec:companion-pilot}).
