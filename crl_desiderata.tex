@@ -1747,7 +1747,7 @@ Independent seeded lifetimes expose variation induced by different worlds.
 Interval estimates and distributional summaries would convey this variability more clearly than point estimates alone \cite{agarwal2021,patterson2024}.
 A profile of these readouts can support comparisons among agents while retaining the trade-offs that a single aggregate leaderboard score would hide.
 
-\subsection{Illustrating the Readouts with Language-Model Agents}
+\subsection{Illustrating the Behavioral Readouts}
 \label{sec:companion-pilot}
 
 \begin{figure*}[!t]
@@ -1755,8 +1755,7 @@ A profile of these readouts can support comparisons among agents while retaining
     \includegraphics{figures/04_companion_traces/companion-traces.png}
     \caption{Each model configuration completed one 2000-step lifetime on each of three matched seeds, with handovers every 25 steps.
     The upper panels show hydration (initially 60) and satiety (initially 20), with dotted lines marking the resource penalty threshold at zero.
-    The lower panel shows cumulative reward for GPT-6 Luna (solid) and Qwen3.8 27B (dashed).
-    The traces illustrate the readouts discussed in the text and are not intended as a comparison of the two models.}
+    The lower panel shows cumulative reward for GPT-6 Luna (solid) and Qwen3.8 27B (dashed).}
     \label{fig:companion-traces}
 \end{figure*}
 
@@ -1774,7 +1773,6 @@ The same model played all 80 blocks in a run with fixed parameters and without t
 After observing the outcome of the last action in each block, the model summarized its current understanding of the game and any plans still in progress.
 The harness started the next block in a fresh context under the same instructions, carrying forward the summary and the last action with its resulting observation as play continued from the same game state.
 The fixed schedule placed handovers at the same game steps for both models, while the amount of text accumulated between handovers depended on the observations and replies.
-By the first summary request at each handover, Qwen's input had grown to a median of about 100k tokens, well below its native 262,144-token window.
 
 The runs meet the task-free and non-episodic conditions of \Dref{1} because the harness supplies no task identities or boundaries and the game state and consequences of earlier actions carry across handovers.
 Apart from the initial resource levels, all game settings followed the defaults in \Cref{tab:companion-defaults}.
@@ -1789,8 +1787,6 @@ The first handover in each run already associated reward with the blue channel, 
 All six agents followed the bright band closely over the first 200 steps as it moved away from the starting cell, and they differed later in how well they sustained this behavior.
 
 Even with this variation in light reward, resource penalties accounted for most of the difference in cumulative reward between the two runs on each seed.
-On seeds 42 and 43, Qwen's longest hydration deficits lasted 29 and 27 steps, respectively, compared with more than 200 consecutive steps for GPT on each seed.
-On seed 44 the ordering reversed, with Qwen spending 211 consecutive steps below zero while GPT recovered from every hydration deficit within 49 steps.
 The paths taken through each world also determined what the agents had an opportunity to learn.
 On seed 43, GPT stayed in the starting biome, while Qwen entered two further biomes and ate a bean of a previously untried color as late as step 1904.
 
@@ -1825,7 +1821,7 @@ Both traces illustrate the coordination of overlapping plans under \Dref{10}, wh
 Taken together, the actions and summaries distinguish two difficulties that the reward curves alone leave unresolved.
 An agent could lose a finding that had previously guided behavior, as with the warning about the bitter bean, or carry forward an incorrect explanation that continued to guide its decisions, as with the suspected hazardous cells.
 Both patterns remained visible in the final handovers, with GPT on seed 43 still treating the bitter color as untested and Qwen on seed 44 attributing the delayed hydration loss to invisible traps\ifhasappendix\ (Appendix~\ref{app:companion-final-handovers})\fi.
-Any handover that replaces earlier messages with a summary leaves room for such omissions or errors, but our schedule often required compaction well before the available context window filled.
+Any handover that replaces earlier messages with a summary leaves room for such omissions or errors, but our schedule often required compaction well before the available context window filled\ifhasappendix\ (Appendix~\ref{app:pilot-prompts})\fi.
 Longer blocks could change which information survives, as could retaining recent messages in full or letting the agent decide when and what to summarize \cite{devoto2026}.
 How often the observed failures would recur under these policies and how well either model could perform remain open questions.
 With any of these changes, though, the agent would still need to connect delayed effects to earlier actions and preserve findings whose relevance may become apparent much later.
