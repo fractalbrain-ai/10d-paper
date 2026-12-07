@@ -10,13 +10,13 @@
 }
 
 \raggedbottom
-\section{Language-Model Evaluation}
+\section{Language-Model Agent Harness}
 \label{app:pilot-prompts}
 
-The pilot evaluation in \Cref{sec:companion-pilot} uses the language-model harness from revision \href{https://github.com/fractalbrain-ai/10d-game/commit/f9fdb087fbd5328e1678ed22974bb2c539a7e927}{\texttt{f9fdb08}} of the companion's \href{https://github.com/fractalbrain-ai/10d-game}{\texttt{10d-game}} repository.
+The language-model agents in \Cref{sec:companion-pilot} use the harness from revision \href{https://github.com/fractalbrain-ai/10d-game/commit/f9fdb087fbd5328e1678ed22974bb2c539a7e927}{\texttt{f9fdb08}} of the companion's \href{https://github.com/fractalbrain-ai/10d-game}{\texttt{10d-game}} repository.
 Each run connects one fixed model configuration to one seeded game for 2000 steps.
 The harness sends the model a numerical observation, applies the action it selects, and requests a written handover after every 25 actions.
-The teammate taking over in the prompt is the same model in a fresh context, so the experiment has a single player throughout and only the conversation is restarted.
+The teammate taking over in the prompt is the same model in a fresh context, so each run has a single player throughout and only the conversation is restarted.
 
 Boxes marked ``prompt text'' reproduce the instructions sent to the model.
 Boxes marked ``JSON template'' show the fields and fixed values of the user messages, with angle brackets marking values supplied at runtime.
@@ -196,6 +196,7 @@ An action reply must give a valid action name in \verb|action|, and a summary re
 On a validation failure, the harness resends the request with the validation error in \verb|reply_error|.
 For action requests, it appends a line beginning with \verb|Valid action names:| followed by the comma-separated list of actions from the system prompt.
 The harness allows up to ten attempts per request, and a rejected reply leaves the game state and the accepted conversation history unchanged.
+The GPT run on seed 43 was interrupted after step 1894 and resumed with one retry of the pending action request using the same messages and observation.
 
 \subsection{Inference Settings and Context Use}
 
@@ -203,7 +204,7 @@ GPT-6 Luna used high reasoning effort and a limit of 8192 generated tokens per r
 These limits apply separately to each attempt at an action or a summary and include both reasoning tokens and the final JSON reply.
 For Qwen, thinking and within-block reasoning retention were enabled, with temperature 1.0, top-$p$ of 0.95, and top-$k$ of 20.
 
-The vLLM server used a static YaRN scaling factor of four and a context limit of one million tokens for every Qwen request, including retries.
+The vLLM server used a static YaRN \cite{peng2024} scaling factor of four and a context limit of one million tokens for every Qwen request, including retries.
 Across the 240 blocks in the three Qwen runs, the median input length on the first summary attempt was about 100,000 tokens and the median combined input and output length was about 111,000.
 Across all 6349 action and summary attempts, including retries, the combined length exceeded the native 262,144-token limit on 18 occasions and peaked at about 483,000 tokens.
 

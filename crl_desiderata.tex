@@ -124,16 +124,16 @@
 
 \IEEEtitleabstractindextext{%
 \begin{abstract}
-    This paper presents an opinionated set of ten desiderata intended to inform the design and evaluation of reinforcement-learning agents that learn continually throughout a continuing lifetime.
+    This paper presents an opinionated set of ten desiderata intended to inform the design and evaluation of reinforcement-learning agents that learn continually over their lifetimes.
     We use these desiderata to examine a representative selection of existing approaches.
     Progress on individual desiderata is valuable, but the longer-term aim should be to integrate all ten within a single agent.
     To our knowledge, no published evaluation has yet provided evidence for such an integration.
-    Likewise, the representative benchmarks we review probe different parts of this target, but separate evaluations do not establish that the corresponding properties coexist within one agent throughout a continuing lifetime.
-    As a secondary contribution, we therefore present a compact playable companion as the basis for a benchmark designed to probe several behavioral capabilities together in one continuing lifetime, and use a pilot with GPT-6 Luna and Qwen3.8 27B to illustrate selected diagnostic readouts.
+    Likewise, the representative benchmarks we review probe different parts of this target, but separate evaluations do not establish that the corresponding properties coexist in the same agent during a single lifetime without externally supplied task structure or episodic resets.
+    As a secondary contribution, we therefore present a compact playable companion as the basis for a benchmark designed to probe several behavioral capabilities together in that setting, and illustrate selected diagnostic readouts.
 \end{abstract}
 
 \begin{IEEEkeywords}
-    Continual reinforcement learning, reinforcement learning, continual learning, lifelong learning, online learning, catastrophic forgetting, stability--plasticity dilemma, benchmark design, language-model agents.
+    Continual reinforcement learning, reinforcement learning, continual learning, lifelong learning, online learning, catastrophic forgetting, stability--plasticity dilemma, benchmark design.
 \end{IEEEkeywords}}
 
 \maketitle
@@ -220,7 +220,7 @@ Against this background, we make three concrete contributions:
     \item We relate each desideratum to representative prior work, distinguishing demonstrated capabilities from the assumptions under which the evidence holds and identifying what remains missing from an integrated system.
     \item We complement the desiderata with a compact persistent-world scenario that illustrates how a simple set of interacting rules can make several behavioral properties relevant within the same task-free, non-episodic online lifetime.
     Together, the suggested configuration, evaluation protocol, and capability-specific readouts define its proposed use as a benchmark while keeping the resulting evidence tied to particular properties instead of a single aggregate score.
-    We illustrate some of these readouts in a pilot with two language-model configurations, using the agents' summaries to interpret their actions later in each run.
+    We illustrate some of these readouts with two language-model agents, using the agents' summaries to interpret their actions later in each run.
 \end{enumerate}
 Our aspiration is practical: we want the desiderata to give researchers a map of the CRL design space and to help guide the development of learning systems that integrate capabilities current work largely studies in isolation.
 
@@ -354,7 +354,7 @@ Naik et al.\ connect continuing tasks to lifelong learning because an agent cann
 Their example of very long episodes shows that the episode label alone does not determine whether a boundary matters to the agent.
 Accordingly, \Dref{1} treats a boundary as substantive only when an external signal identifies a task or announces a task transition, or when an associated reset restores a predefined state, enables repeated sampling, or erases earlier consequences.
 Whether a finite uninterrupted run is recorded as one episode or several segments is irrelevant to the task-free and non-episodic conditions of \Dref{1} if those divisions are used only for bookkeeping or internal processing and the world state and consequences of earlier actions carry forward.
-For example, the fixed context-compaction schedule in our language-model pilot (\Cref{sec:companion-pilot}) governs memory updates without revealing task identities or transitions, and we report it as part of the evaluated system.
+For example, the fixed context-compaction schedule of the language-model agents in \Cref{sec:companion-pilot} governs memory updates without revealing task identities or transitions, and we report it as part of the evaluated system.
 
 \noindent\textbf{(3) Online.}
 Under the conventional separation between training and inference, a model is optimized on a fixed or repeatedly sampled data distribution and subsequently deployed with its learned behavior frozen.
@@ -1478,15 +1478,14 @@ Its purpose is not to certify CRL or close the entire evaluation gap, but to con
 The ten desiderata are the central contribution of this paper.
 The compact game introduced below serves as a playable companion that helps illustrate their interplay.
 Its scenario, suggested default configuration, evaluation protocol, and diagnostic readouts also define a proposed benchmark.
-This dual role illustrates how several behavioral desiderata can matter simultaneously within one task-free, non-episodic online lifetime.
-Its deliberately compact rules make their interactions easier to inspect and provide a shared example through which the behavioral desiderata can be examined together.
-
+The game's rules place several behavioral desiderata under joint pressure within one task-free, non-episodic online lifetime, with decisions about exploration, preparation, and resource use linking their associated capabilities.
+Because the rules are deliberately compact, these interactions remain easy to inspect.
 \Cref{sec:companion-pilot} illustrates several of the proposed behavioral readouts by relating the actions of two language-model agents to the findings and plans they recorded earlier in the same lifetime.
-A general evaluation package, protocol calibration, and systematic comparisons under declared resource budgets remain future work.
-The diagnostic scope reflects the aim of retaining compact, interpretable rules.
+
+The compactness of the rules also limits the diagnostic scope.
 The core does not directly test counterfactual reasoning or continual world-model revision, and extending this coverage while preserving simplicity remains an open design problem.
 Full assessment of the system-level aspects of \Dref{3}--\Dref{5} also requires additional implementation-specific evidence.
-The compact rules nevertheless create a setting in which several behavioral desiderata matter together, with decisions about exploration, preparation, and resource use linking their associated capabilities.
+A general evaluation package, protocol calibration, and systematic comparisons under declared resource budgets remain future work.
 
 \begin{readerpromptbox}
     Try the game as a human player at \href{https://fractalbrain.ai/10d/game}{https://fractalbrain.ai/10d/game} before reading the rules below.
@@ -1747,20 +1746,22 @@ Independent seeded lifetimes expose variation induced by different worlds.
 Interval estimates and distributional summaries would convey this variability more clearly than point estimates alone \cite{agarwal2021,patterson2024}.
 A profile of these readouts can support comparisons among agents while retaining the trade-offs that a single aggregate leaderboard score would hide.
 
-\subsection{Pilot Evaluation with Language-Model Agents}
+\subsection{Illustrating the Behavioral Readouts}
 \label{sec:companion-pilot}
 
 \begin{figure*}[!t]
     \centering
     \includegraphics{figures/04_companion_traces/companion-traces.png}
-    \caption{Runs on three matched seeds lasted 2000 steps each, with handovers every 25 steps.
+    \caption{Each model configuration completed one 2000-step lifetime on each of three matched seeds, with handovers every 25 steps.
     The upper panels show hydration (initially 60) and satiety (initially 20), with dotted lines marking the resource penalty threshold at zero.
     The lower panel shows cumulative reward for GPT-6 Luna (solid) and Qwen3.8 27B (dashed).}
     \label{fig:companion-traces}
 \end{figure*}
 
 A bean can reveal its effect hundreds of steps before the agent needs it, giving us an opportunity to compare what the agent records at the time with what it does when the information becomes useful.
-We examined this relation in six runs of the companion, one 2000-step lifetime on each of seeds 42, 43, and 44 for GPT-6 Luna (high reasoning effort) and Qwen3.8 27B (xhigh reasoning effort, FP8) \cite{qwen2026}.
+We illustrate this and other readouts in \Cref{tab:companion-diagnostics} with two language-model agents, relating their actions to the written summaries they carry forward.
+With three seeds per configuration and a single harness, this setup is not designed to compare the underlying models.
+The two complete agent configurations combine the same summarization harness with GPT-6 Luna (high reasoning effort) or Qwen3.8 27B (xhigh reasoning effort, FP8) \cite{qwen2026}, and each completed one 2000-step lifetime on seeds 42, 43, and 44.
 Both configurations started from the same observation on each seed, with satiety and hydration set to 20 and 60, respectively, so that deficits could arise sooner than with the initial reserves of 100 each in \Cref{tab:companion-defaults}.
 The language-model harness asked for one action at a time, supplying a numerical description of the local field of view, both resource levels, and inventory occupancy, with the reward from each action included in the next observation.
 The shared instructions explained the available actions and named the resources \emph{hydration} and \emph{satiety}, giving a pretrained model clues to their significance before it took its first action.
@@ -1770,31 +1771,21 @@ To accommodate a continuing interaction within a finite context window, we used 
 The same model played all 80 blocks in a run with fixed parameters and without tools, following a prompt that framed each block as a teammate's contribution to the shared objective of maximizing cumulative reward over the full lifetime.
 After observing the outcome of the last action in each block, the model summarized its current understanding of the game and any plans still in progress.
 The harness started the next block in a fresh context under the same instructions, carrying forward the summary and the last action with its resulting observation as play continued from the same game state.
-
 The fixed schedule placed handovers at the same game steps for both models, while the amount of text accumulated between handovers depended on the observations and replies.
-We allowed up to 8192 generated tokens per action or summary attempt for GPT and 32,768 for Qwen, including reasoning and the final reply.
-Within each block, the harness kept both models' final replies in context along with the reasoning text returned by Qwen.
-By the first summary request at each handover, Qwen's input had grown to a median of about 100k tokens.
-To accommodate the few exchanges whose combined input and output exceeded Qwen's native 262,144-token window, we set the vLLM context limit to one million tokens and applied static YaRN \cite{peng2024} with a scaling factor of four to every action and summary request.
-The GPT run on seed 43 was interrupted after step 1894 and resumed with one retry of the pending action request using the same messages and observation.
 
-The pilot illustrates selected readouts for two complete agent configurations that use the same summarization harness with different frozen language models and inference settings.
 The runs meet the task-free and non-episodic conditions of \Dref{1} because the harness supplies no task identities or boundaries and the game state and consequences of earlier actions carry across handovers.
 Apart from the initial resource levels, all game settings followed the defaults in \Cref{tab:companion-defaults}.
 With 2000-step lifetimes and 1000-cell biomes, the readouts for recurring color variants under \Dref{2} were rarely exercised, and we did not run the matched no-exposure comparison that \Dref{7} requires (\Cref{sec:d7}).
 
 \ifhasappendix
-    Appendix~\ref{app:pilot-prompts} gives the full prompts, request templates, and additional inference settings.
+    Appendix~\ref{app:pilot-prompts} gives the full prompts, request templates, token limits, context settings, and run interruptions.
 \fi
 
 \Cref{fig:companion-traces} shows how hydration, satiety, and cumulative reward evolved over the six runs.
 The first handover in each run already associated reward with the blue channel, with five summaries recording that ordinary reward matched the value at the agent's position divided by 255.
-All six agents followed the bright band closely over the first 200 steps, collecting roughly 97\% or more of the available light reward as it moved away from the starting cell.
-Across the full lifetime, light reward ranged from about 60\% to 99\% of the available total, reflecting differences in how well the agents sustained this behavior.
+All six agents followed the bright band closely over the first 200 steps as it moved away from the starting cell, and they differed later in how well they sustained this behavior.
 
 Even with this variation in light reward, resource penalties accounted for most of the difference in cumulative reward between the two runs on each seed.
-On seeds 42 and 43, Qwen's longest hydration deficits lasted 29 and 27 steps, respectively, compared with more than 200 consecutive steps for GPT on each seed.
-On seed 44 the ordering reversed, with Qwen spending 211 consecutive steps below zero while GPT recovered from every hydration deficit within 49 steps.
 The paths taken through each world also determined what the agents had an opportunity to learn.
 On seed 43, GPT stayed in the starting biome, while Qwen entered two further biomes and ate a bean of a previously untried color as late as step 1904.
 
@@ -1829,7 +1820,7 @@ Both traces illustrate the coordination of overlapping plans under \Dref{10}, wh
 Taken together, the actions and summaries distinguish two difficulties that the reward curves alone leave unresolved.
 An agent could lose a finding that had previously guided behavior, as with the warning about the bitter bean, or carry forward an incorrect explanation that continued to guide its decisions, as with the suspected hazardous cells.
 Both patterns remained visible in the final handovers, with GPT on seed 43 still treating the bitter color as untested and Qwen on seed 44 attributing the delayed hydration loss to invisible traps\ifhasappendix\ (Appendix~\ref{app:companion-final-handovers})\fi.
-Any handover that replaces earlier messages with a summary leaves room for such omissions or errors, but our schedule often required compaction well before the available context window filled.
+Any handover that replaces earlier messages with a summary leaves room for such omissions or errors, but our schedule often required compaction well before the available context window filled\ifhasappendix\ (Appendix~\ref{app:pilot-prompts})\fi.
 Longer blocks could change which information survives, as could retaining recent messages in full or letting the agent decide when and what to summarize \cite{devoto2026}.
 How often the observed failures would recur under these policies and how well either model could perform remain open questions.
 With any of these changes, though, the agent would still need to connect delayed effects to earlier actions and preserve findings whose relevance may become apparent much later.
@@ -1884,7 +1875,7 @@ Success would therefore provide evidence about the targeted continual-learning c
 
 The benchmark's simplicity creates a second interpretive limitation: a sufficiently large pretrained system may solve it largely through scale without demonstrating continual learning during the evaluated lifetime.
 Generalist transformer policies already act across diverse control domains, embodied language models transfer broad prior knowledge into planning, and language-model-based agents explore open-ended simulated worlds while accumulating executable skills \cite{reed2022,driess2023,wang2024b}.
-The runs in \Cref{sec:companion-pilot} show how two model configurations behave under a fixed handover schedule that limits access to earlier experience.
+\Cref{sec:companion-pilot} illustrates how two model configurations behave under a fixed handover schedule that limits access to earlier experience.
 We still consider it plausible that a sufficiently capable language-model-based agent could solve the proposed benchmark, with or without an explicit reasoning scaffold.
 Success alone, however, would provide limited evidence for CRL, since prior training could supply much of the solution or extensive inference-time computation could compensate for limited learning during interaction.
 Because the environment and its interaction rules are deliberately compact, a comparatively compact system that acquires the necessary behavior during its evaluated lifetime would provide stronger evidence.
@@ -1902,7 +1893,6 @@ The representative literature shows substantial progress on individual parts, bu
 
 Existing benchmarks provide both focused diagnostics and settings in which several capabilities matter together, but results obtained under separate protocols do not establish their integration in one agent throughout a continuing interaction.
 Our playable companion makes this integration problem tangible by using simple persistent-world rules to place several behavioral desiderata under joint pressure.
-The pilot illustrates how reading summaries alongside actions can reveal lost findings and persistent misconceptions that cumulative reward alone leaves unresolved.
 With its suggested configuration, protocol, and readouts, it can serve as a proposed benchmark, but not as a definitive test of CRL; system-level claims still require implementation-specific evidence.
 The next step is to build and evaluate bounded agents whose capabilities support one another instead of succeeding only under separate assumptions.
 We hope the desiderata provide a useful map for that work.
