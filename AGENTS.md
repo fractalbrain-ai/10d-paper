@@ -28,6 +28,9 @@ Edits should preserve the distinction between:
 - Make focused changes. Do not rewrite unrelated passages or silently apply reviewer suggestions beyond the requested scope.
 - Preserve deliberate notes and draft material unless asked to turn them into prose.
 - When renaming or reframing a desideratum, search for all textual occurrences and check the subsection title, brief box, benchmark coverage table (`tab:benchmark-coverage`), companion diagnostics table (`tab:companion-diagnostics`), cross-references, benchmark discussion, conclusion, and overview figure.
+- Use a descriptive commit subject of at most 50 characters. Phrase it as a short noun phrase or a statement.
+- When a body is useful, describe what changed first and why it changed second. Make clear whether material was added, revised, moved, or removed. Use brief prose paragraphs.
+- Leave a blank line between the subject and body. Wrap body lines at 72 characters.
 
 ## Manuscript style
 
