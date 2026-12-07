@@ -1762,8 +1762,8 @@ A profile of these readouts can support comparisons among agents while retaining
 
 A bean can reveal its effect hundreds of steps before the agent needs it, giving us an opportunity to compare what the agent records at the time with what it does when the information becomes useful.
 We illustrate this and other readouts in \Cref{tab:companion-diagnostics} with two language-model agents, relating their actions to the written summaries they carry forward.
-With three seeds per configuration and a single harness, this illustration is not designed to compare the underlying models.
-The two agent configurations, based on GPT-6 Luna (high reasoning effort) and Qwen3.8 27B (xhigh reasoning effort, FP8) \cite{qwen2026}, each completed one 2000-step lifetime on seeds 42, 43, and 44.
+With three seeds per configuration and a single harness, this setup is not designed to compare the underlying models.
+The two complete agent configurations combine the same summarization harness with GPT-6 Luna (high reasoning effort) or Qwen3.8 27B (xhigh reasoning effort, FP8) \cite{qwen2026}, and each completed one 2000-step lifetime on seeds 42, 43, and 44.
 Both configurations started from the same observation on each seed, with satiety and hydration set to 20 and 60, respectively, so that deficits could arise sooner than with the initial reserves of 100 each in \Cref{tab:companion-defaults}.
 The language-model harness asked for one action at a time, supplying a numerical description of the local field of view, both resource levels, and inventory occupancy, with the reward from each action included in the next observation.
 The shared instructions explained the available actions and named the resources \emph{hydration} and \emph{satiety}, giving a pretrained model clues to their significance before it took its first action.
@@ -1776,7 +1776,6 @@ The harness started the next block in a fresh context under the same instruction
 The fixed schedule placed handovers at the same game steps for both models, while the amount of text accumulated between handovers depended on the observations and replies.
 By the first summary request at each handover, Qwen's input had grown to a median of about 100k tokens, well below its native 262,144-token window.
 
-Both complete agent configurations use the same summarization harness with different frozen language models and inference settings.
 The runs meet the task-free and non-episodic conditions of \Dref{1} because the harness supplies no task identities or boundaries and the game state and consequences of earlier actions carry across handovers.
 Apart from the initial resource levels, all game settings followed the defaults in \Cref{tab:companion-defaults}.
 With 2000-step lifetimes and 1000-cell biomes, the readouts for recurring color variants under \Dref{2} were rarely exercised, and we did not run the matched no-exposure comparison that \Dref{7} requires (\Cref{sec:d7}).
