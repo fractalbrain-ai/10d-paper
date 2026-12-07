@@ -1478,15 +1478,14 @@ Its purpose is not to certify CRL or close the entire evaluation gap, but to con
 The ten desiderata are the central contribution of this paper.
 The compact game introduced below serves as a playable companion that helps illustrate their interplay.
 Its scenario, suggested default configuration, evaluation protocol, and diagnostic readouts also define a proposed benchmark.
-This dual role illustrates how several behavioral desiderata can matter simultaneously within one task-free, non-episodic online lifetime.
-Its deliberately compact rules make their interactions easier to inspect and provide a shared example through which the behavioral desiderata can be examined together.
-
+The game's rules place several behavioral desiderata under joint pressure within one task-free, non-episodic online lifetime, with decisions about exploration, preparation, and resource use linking their associated capabilities.
+Because the rules are deliberately compact, these interactions remain easy to inspect.
 \Cref{sec:companion-pilot} illustrates several of the proposed behavioral readouts by relating the actions of two language-model agents to the findings and plans they recorded earlier in the same lifetime.
-A general evaluation package, protocol calibration, and systematic comparisons under declared resource budgets remain future work.
-The diagnostic scope reflects the aim of retaining compact, interpretable rules.
+
+The compactness of the rules also limits the diagnostic scope.
 The core does not directly test counterfactual reasoning or continual world-model revision, and extending this coverage while preserving simplicity remains an open design problem.
 Full assessment of the system-level aspects of \Dref{3}--\Dref{5} also requires additional implementation-specific evidence.
-The compact rules nevertheless create a setting in which several behavioral desiderata matter together, with decisions about exploration, preparation, and resource use linking their associated capabilities.
+A general evaluation package, protocol calibration, and systematic comparisons under declared resource budgets remain future work.
 
 \begin{readerpromptbox}
     Try the game as a human player at \href{https://fractalbrain.ai/10d/game}{https://fractalbrain.ai/10d/game} before reading the rules below.
